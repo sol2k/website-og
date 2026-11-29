@@ -588,7 +588,7 @@
         <div class="form-success lead-form" id="sl-lead-success" hidden style="border:1px solid var(--line);padding:clamp(28px,4vw,48px);background:var(--ink-2)">
           <svg width="52" height="52" viewBox="0 0 52 52" fill="none" stroke="#d9bc85" stroke-width="1.4" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M16 27l7 7 13-15"/></svg>
           <h3 style="margin:18px 0 10px;font-size:1.4rem">Received, and already being read.</h3>
-          <p style="color:var(--muted);max-width:52ch">A travel designer will reply within a day. You can also send this enquiry straight to our WhatsApp concierge so it lands in the inbox we answer fastest.</p>
+          <p style="color:var(--muted);max-width:52ch">Received on email and delivered to our WhatsApp concierge. A travel designer will reply within a day. If you use WhatsApp yourself, you can also send us a copy directly.</p>
           <a class="btn" id="sl-wa-handoff" href="#" target="_blank" rel="noopener" style="margin-top:22px">Send to the WhatsApp Concierge</a>
         </div>
 
@@ -671,11 +671,19 @@
       data._template = "table";
       data._captcha = "false";
       if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
-      fetch("https://formsubmit.co/ajax/solacesociety1@gmail.com", {
+      data._page = location.pathname;
+      var emailSend = fetch("https://formsubmit.co/ajax/solacesociety1@gmail.com", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify(data)
-      }).then(function (r) {
+      });
+      // Fire-and-forget relay: delivers the lead to the concierge WhatsApp.
+      fetch("/lead-relay.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      }).catch(function () {});
+      emailSend.then(function (r) {
         if (!r.ok) throw new Error("send failed");
         form.hidden = true;
         var waText = "Hello Solace, a new Sri Lanka journey enquiry:\nName: " + (data.name || "-") +
