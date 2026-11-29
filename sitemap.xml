@@ -109,4 +109,44 @@
       <image:title>15 Best Luxury Destinations in Sri Lanka | Solace</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://solacesociety.in/cape-town-black-coffee-2027</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://solacesociety.in/assets/img/exp-capetown.jpg</image:loc>
+      <image:title>Sound, Sunsets and The Good Life: Cape Town, February 2027</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://solacesociety.in/thailand-wellness-retreat-2027</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://solacesociety.in/assets/img/exp-thailand.jpg</image:loc>
+      <image:title>The Art of Slowing Down: Thailand Wellness Retreat, April 2027</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://solacesociety.in/egypt-zamna-festival-2027</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://solacesociety.in/assets/img/exp-zamna.jpg</image:loc>
+      <image:title>Ancient Wonders. Modern Rhythms.: Egypt Zamna Festival, May 2027</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://solacesociety.in/tomorrowland-europe-2027</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://solacesociety.in/assets/img/exp-tomorrowland.jpg</image:loc>
+      <image:title>One Summer. Multiple Cities. Endless Stories.: Tomorrowland Europe, July 2027</image:title>
+    </image:image>
+  </url>
 </urlset>
