@@ -307,3 +307,41 @@
     }
   });
 })();
+
+/* ---------- Shared lead form handler (data-lead-form) ---------- */
+/* Dual-posts every lead: FormSubmit (email) + lead-relay.php (WhatsApp concierge). */
+document.querySelectorAll("form[data-lead-form]").forEach(function (form) {
+  form.addEventListener("solace:valid", function () {
+    var btn = form.querySelector("[type=submit]");
+    var label = btn ? btn.textContent : "Send";
+    var success = document.getElementById(form.getAttribute("data-success"));
+    var data = Object.fromEntries(new FormData(form).entries());
+    data._subject = form.getAttribute("data-subject") || "Solace Enquiry — solacesociety.in";
+    data._template = "table";
+    data._captcha = "false";
+    data._page = location.pathname;
+    if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
+    var emailSend = fetch("https://formsubmit.co/ajax/solacesociety1@gmail.com", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(data)
+    });
+    fetch("/lead-relay.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    }).catch(function () {});
+    emailSend.then(function (r) {
+      if (!r.ok) throw new Error("send failed");
+      form.hidden = true;
+      if (success) success.hidden = false;
+    }).catch(function () {
+      if (btn) { btn.disabled = false; btn.textContent = label; }
+      var note = form.querySelector(".form-note");
+      if (note) {
+        note.textContent = "The message could not be sent just now. Please WhatsApp us on +91 96504 70279 or write to contact@solacesociety.in.";
+        note.style.color = "#d98f7a";
+      }
+    });
+  });
+});
