@@ -1201,3 +1201,58 @@ table.compare tr:hover td { background: rgba(175,145,95,.05); }
   .chat-fab { left: 16px; bottom: 16px; }
   .chat-panel { left: 16px; right: 16px; bottom: 84px; width: auto; max-height: calc(100svh - 120px); }
 }
+
+/* ---------- Sound banner (horizontal, short) ---------- */
+.sound-banner {
+  position: relative;
+  display: block;
+  margin: clamp(56px, 7vw, 88px) 0 0;
+  height: clamp(200px, 26vw, 280px);
+  overflow: hidden;
+  text-decoration: none;
+  border: 1px solid rgba(140, 110, 60, .3);
+}
+.sound-banner img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: brightness(.5) saturate(.95);
+  transition: transform 1.2s var(--ease-out), filter .8s ease;
+}
+.sound-banner:hover img, .sound-banner:focus-visible img { transform: scale(1.04); filter: brightness(.58) saturate(1); }
+.sound-banner::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(16, 13, 10, .62) 0%, rgba(16, 13, 10, .22) 55%, rgba(16, 13, 10, .45) 100%);
+}
+.sound-banner-inner {
+  position: relative; z-index: 2;
+  height: 100%;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  padding: 0 clamp(24px, 5vw, 64px);
+  max-width: 860px;
+}
+.sound-banner .sb-eyebrow {
+  font-size: .68rem; letter-spacing: .4em; text-transform: uppercase;
+  color: #d9bc85; margin-bottom: 14px;
+  display: flex; align-items: center; gap: 14px;
+}
+.sound-banner .sb-eyebrow::before { content: ""; width: 34px; height: 1px; background: #d9bc85; }
+.sound-banner h2 {
+  font-size: clamp(1.35rem, 3vw, 2.1rem);
+  color: #f2e8cf;
+  line-height: 1.25;
+  max-width: 24ch;
+}
+.sound-banner .sb-cta {
+  margin-top: 16px;
+  font-size: .72rem; letter-spacing: .3em; text-transform: uppercase;
+  color: #e5c98f;
+  display: inline-flex; align-items: center; gap: 12px;
+}
+.sound-banner .sb-cta::after { content: "\2192"; font-size: 1rem; transition: transform .4s var(--ease-out); }
+.sound-banner:hover .sb-cta::after, .sound-banner:focus-visible .sb-cta::after { transform: translateX(6px); }
+@media (max-width: 640px) {
+  .sound-banner { height: 220px; }
+  .sound-banner h2 { font-size: 1.25rem; }
+}
