@@ -45,9 +45,21 @@ Rules: warm near-black, never pure `#000`; gold is ≤10% of any screen; no othe
 ## Layout
 
 - Containers: `.wrap` 1200px, `.wrap-wide` 1440px, `100% - 48px` gutters.
-- Section rhythm: `clamp(84px, 11vw, 150px)` vertical padding.
+- Section rhythm: `clamp(84px, 11vw, 150px)` vertical padding — for top-level page sections only. Inside longform articles (`article section`), padding is 0 by override; article rhythm is margin-based.
 - Grid: 12-column intent via 3/4-col card grids; 1px-gap hairline grids for pillars/contact tiles.
 - Breakpoints: 960/860/720/580px collapses as coded in `style.css`. Mobile-first source order.
+
+## Spacing & gap sanity (mandatory for every article)
+
+Dead space is the fastest way to make a page feel broken. Check these on every article before shipping, at 1440px and 375px:
+
+- **Never stack two spacing systems.** A section gets either its own margin (`margin: 56px 0`) or the global section padding — never both. The `article section { padding: 0 }` override exists because the global `section` rule once added 150px above and below every in-article block, creating 300–700px dead holes after facts panels and before headings. If you add a new element type inside `article`, make sure it is not double-padded.
+- **Audit the seams.** For each pair of consecutive blocks, the visible gap should be 24–96px. Measure it: anything over ~120px between a facts panel, banner, heading, or table and its neighbour is a bug, not breathing room.
+- **Figures and media get `margin: 26px 0` inside `.dest`**; captions hug the image (12px). Never leave an image's default browser margins in prose.
+- **Banners (`.sound-banner`, `.concierge-banner`) get their own margin (`clamp(56px,7vw,88px)` top)** and must not sit inside a padded container; full-bleed banners use `width: 100vw; margin-left: calc(50% - 50vw)`.
+- **After-post contact sections** rely on `margin-top: 88px` alone; do not add wrapper padding.
+- **Reveal animations must not own layout.** `.reveal` elements animate opacity/transform only; the page must look correct with JS disabled or the observer unfired (no reserved blank areas, no content shifted after fade-in).
+- **Hero to content:** article heroes are content-sized (~52% viewport, 40svh floor) with an 84px / 48px gap to the first paragraph. Do not reintroduce fixed 68svh+ heroes.
 
 ## Logo usage
 
